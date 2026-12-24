@@ -1,0 +1,30 @@
+{
+  "holdout_days": [
+    1914,
+    1941
+  ],
+  "holdout_dates": [
+    "2016-04-25",
+    "2016-05-22"
+  ],
+  "holdout_rows": 19600,
+  "lightgbm": {
+    "MAE": 3.8585686293339134,
+    "RMSE": 6.444397869715154,
+    "WAPE": 0.4387280724848863,
+    "bias": -0.013650051235048685
+  },
+  "seasonal_baseline": {
+    "MAE": 4.162487244897959,
+    "RMSE": 6.8901764309776565,
+    "WAPE": 0.4732843137254902,
+    "bias": -0.01535125884673396
+  },
+  "planning_method": "LightGBM",
+  "evaluation_grain": "SKU-store-day",
+  "train_window_days": 730,
+  "forecast_days": [
+    1942,
+    1969
+  ]
+}

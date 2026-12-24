@@ -1,0 +1,19 @@
+{
+  "source_series": 30490,
+  "selected_products": 70,
+  "selected_series": 700,
+  "stores": 10,
+  "departments": 7,
+  "history_days": 1941,
+  "daily_fact_rows": 1358700,
+  "total_units": 10093720,
+  "revenue_cents": 1829906469,
+  "missing_price_positive_sales": 0,
+  "zero_sales_missing_price": 245035,
+  "selection_days": [
+    1521,
+    1885
+  ],
+  "history_start": "2011-01-29",
+  "history_end": "2016-05-22"
+}

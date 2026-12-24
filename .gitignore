@@ -1,0 +1,15 @@
+data/*.csv
+data/*.zip
+.venv/
+.tools/
+.env
+*.log
+__pycache__/
+*.pyc
+**/.pbi/
+models/*.txt
+github-ready.zip
+
+outputs/*.csv
+powerbi/report/*.pbix
+powerbi/report/*.SemanticModel/

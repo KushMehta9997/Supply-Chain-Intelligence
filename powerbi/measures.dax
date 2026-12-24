@@ -1,0 +1,71 @@
+// Monthly Sales
+Historical Revenue = SUM('Monthly Sales'[revenue])
+
+// Monthly Sales
+Units Sold = SUM('Monthly Sales'[units])
+
+// Monthly Sales
+Stores Covered = DISTINCTCOUNT('Monthly Sales'[store_id])
+
+// Monthly Sales
+Departments Covered = DISTINCTCOUNT('Monthly Sales'[dept_id])
+
+// Forecast Daily
+Actual Demand = SUM('Forecast Daily'[actual_units])
+
+// Forecast Daily
+LightGBM Demand = SUM('Forecast Daily'[model_units])
+
+// Forecast Daily
+Seasonal Demand = SUM('Forecast Daily'[baseline_units])
+
+// Forecast Daily
+Planned Demand = SUM('Forecast Daily'[planned_units])
+
+// Forecast Daily
+Forecast Units = CALCULATE([Planned Demand], 'Forecast Daily'[phase] = "Forecast")
+
+// Forecast Daily
+LightGBM WAPE = DIVIDE(SUM('Forecast Daily'[model_abs_error]),[Actual Demand])
+
+// Forecast Daily
+Baseline WAPE = DIVIDE(SUM('Forecast Daily'[baseline_abs_error]),[Actual Demand])
+
+// Forecast Daily
+LightGBM RMSE = SQRT(DIVIDE(SUM('Forecast Daily'[model_squared_error]),SUM('Forecast Daily'[observed_rows])))
+
+// Forecast Daily
+Baseline RMSE = SQRT(DIVIDE(SUM('Forecast Daily'[baseline_squared_error]),SUM('Forecast Daily'[observed_rows])))
+
+// Inventory Plan
+Lead Time Days = SELECTEDVALUE('Inventory Plan'[lead_days],7)
+
+// Inventory Plan
+Scenario Orders = CALCULATE(SUM('Inventory Plan'[recommended_order]), 'Inventory Plan'[lead_days] = SELECTEDVALUE('Inventory Plan'[lead_days],7))
+
+// Inventory Plan
+Scenario Safety Stock = CALCULATE(SUM('Inventory Plan'[safety_stock]), 'Inventory Plan'[lead_days] = SELECTEDVALUE('Inventory Plan'[lead_days],7))
+
+// Inventory Plan
+Scenario At Risk = CALCULATE(SUM('Inventory Plan'[at_risk]), 'Inventory Plan'[lead_days] = SELECTEDVALUE('Inventory Plan'[lead_days],7))
+
+// Inventory Plan
+Scenario Series = CALCULATE(COUNTROWS('Inventory Plan'), 'Inventory Plan'[lead_days] = SELECTEDVALUE('Inventory Plan'[lead_days],7))
+
+// Inventory Plan
+Risk Rate = DIVIDE([Scenario At Risk],[Scenario Series])
+
+// Product Sales
+Products Covered = DISTINCTCOUNT('Product Sales'[item_id])
+
+// Product Sales
+SKU Store Pairs = DISTINCTCOUNT('Product Sales'[series_id])
+
+// Product Sales
+Annual Revenue = SUM('Product Sales'[trailing_year_revenue])
+
+// Product Sales
+Recent Units = SUM('Product Sales'[trailing_28_units])
+
+// Product Sales
+Product Revenue = SUM('Product Sales'[revenue])
